@@ -10,7 +10,7 @@ const Scene2 = () => {
         <img
           id="Scene2ImageBg"
           className="absolute inset-0 w-full h-screen object-cover z-10"
-          src="/Images/Scene2/WWBg.png"
+          src="/Images/Scene2/WWBg.webp"
           alt="Background"
         />
 
@@ -22,7 +22,7 @@ const Scene2 = () => {
         <img
           id="Scene2ImagePng"
           className="absolute inset-0 w-full h-screen object-cover z-30"
-          src="/Images/Scene2/WWPng.png"
+          src="/Images/Scene2/WWPng.webp"
           alt="Foreground Element"
         />
       </div>
