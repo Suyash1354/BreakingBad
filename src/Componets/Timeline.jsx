@@ -22,13 +22,13 @@ const Timeline = () => {
       gsap.set("#Scene2", { yPercent: 0 });
       gsap.set("#Scene2Container",{scale:1.5})
       gsap.set("#Scene2ImagePng",{y:-50})
-
+      gsap.set("#BryanText",{opacity:0})
       // 2. Create ScrollTrigger Timeline
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: localContainerRef.current,
           start: "top top",
-          end: "+=4000",
+          end: "+=5000",
           scrub: 1,
           pin: true,
         },
@@ -150,6 +150,11 @@ const Timeline = () => {
             y:0,
             duration:4
         },"<1")
+
+        .to("#BryanText",{
+            opacity:1,
+            duration:4
+        })
 
 
     },
