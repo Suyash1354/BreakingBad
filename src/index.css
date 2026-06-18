@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+@font-face {
+    font-family: "BreakingBad";
+    src: url(/public/Fonts/Heart\ Breaking\ Bad.otf);
+}
