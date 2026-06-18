@@ -17,111 +17,112 @@ const Scene1 = () => {
   const Money2Ref = useRef(null);
   const Money3Ref = useRef(null);
 
-  useGSAP(
-    () => {
-      gsap.set(OverlayRef.current, { scale: 20, xPercent: 120, yPercent: 10 });
-      gsap.set(Money1Ref.current, { xPercent: -90 });
-      gsap.set(Money2Ref.current, { xPercent: -90, yPercent: 80, rotate: -40 });
-      gsap.set(Money3Ref.current, { scale: 3, rotate: -60, xPercent: -215 });
+  useGSAP(() => {
+    gsap.set(OverlayRef.current, { scale: 20, xPercent: 120, yPercent: 10 });
+    gsap.set(Money1Ref.current, { xPercent: -90 });
+    gsap.set(Money2Ref.current, { xPercent: -90, yPercent: 80, rotate: -40 });
+    gsap.set(Money3Ref.current, { scale: 3, rotate: -60, xPercent: -215 });
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: Container.current,
-          start: "top top",
-          end: "+=4000",
-          scrub: 1,
-          pin: true,
-        },
-      });
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: Container.current,
+        start: "top top",
+        end: "+=4000",
+        scrub: 1,
+        pin: true,
+      },
+    });
 
-      tl.from(VanRef.current, {
-        xPercent: -80,
-        duration: 2,
-        ease: "none",
-      });
+    gsap.set("#Scene2", {
+      yPercent: 0,
+    });
 
-      tl.to(
-        GrassRef.current,
+    tl.from(VanRef.current, {
+      xPercent: -80,
+      duration: 2,
+      ease: "none",
+    });
+
+    tl.to(
+      GrassRef.current,
+      {
+        duration: 1,
+        rotationY: -10,
+      },
+      ">",
+    );
+
+    tl.to(
+      SceneRef.current,
+      {
+        scale: 1.1,
+        duration: 1,
+      },
+      "<",
+    );
+
+    tl.to(
+      LogoRef.current,
+      {
+        y: -400,
+        duration: 1,
+        opacity: 1,
+      },
+      "<",
+    );
+
+    tl.to(
+      LogoRef.current,
+      {
+        duration: 1,
+        opacity: 0,
+      },
+      ">",
+    );
+
+    tl.to(OverlayRef.current, {
+      scale: 2,
+      duration: 1.5,
+      xPercent: 0,
+    });
+
+    tl.to(
+      SceneRef.current,
+      {
+        filter: "blur(5px)",
+      },
+      "<",
+    )
+
+      .to(
+        ".MoneyItem",
         {
-          duration: 1,
-          rotationY: -10,
+          xPercent: 300,
+          duration: 4,
+          stagger: 1,
         },
-        ">",
-      );
-
-      tl.to(
-        SceneRef.current,
-        {
-          scale: 1.1,
-          duration: 1,
-        },
-        "<",
-      );
-
-      tl.to(
-        LogoRef.current,
-        {
-          y: -400,
-          duration: 1,
-          opacity: 1,
-        },
-        "<",
-      );
-
-      tl.to(
-        LogoRef.current,
-        {
-          duration: 1,
-          opacity: 0,
-        },
-        ">",
-      );
-
-      tl.to(OverlayRef.current, {
-        scale: 2,
-        duration: 1.5,
-        xPercent: 0,
-      });
-
-      tl.to(
-        SceneRef.current,
-        {
-          filter: "blur(5px)",
-        },
-        "<",
+        "1<",
       )
 
-        .to(
-          ".MoneyItem",
-          {
-            xPercent: 300,
-            duration: 4,
-            stagger: 1,
-          },
-          "1<",
-        )
-
-        .to(
-          Money3Ref.current,
-          {
-            rotate: 0,
-            duration: 4,
-            xPercent: 300,
-          },
-          "<3",
-        );
-
-      tl.to(
-        OverlayRef.current,
+      .to(
+        Money3Ref.current,
         {
-          opacity: 0,
-          duration: 0,
+          rotate: 0,
+          duration: 4,
+          xPercent: 300,
         },
-        "<1",
+        "<3",
       );
-    },
-    { scope: Container },
-  );
+
+    tl.to(
+      OverlayRef.current,
+      {
+        opacity: 0,
+        duration: 0,
+      },
+      "<1",
+    );
+  });
 
   return (
     <section ref={Container} className="w-full h-screen overflow-hidden">
