@@ -8,7 +8,7 @@ const Scene3 = () => {
         {/* 2nd Image: Skyler - Left side, partially cut off */}
         <img 
           id="Skyler"
-          className="absolute -left-120 bottom-0  w-[60vw] object-contain object-bottom z-40" 
+          className="absolute lg:-left-120 lg:bottom-0 md:-left-80 md:bottom-40 w-[60vw] -left-40 bottom-25 object-contain object-bottom z-40" 
           src="/Images/Scene3/Skyler.webp" 
           alt="Skyler" 
         />
@@ -16,7 +16,7 @@ const Scene3 = () => {
         {/* Skyler Name */}
         <h2
           id="SkylerName"
-          className="absolute -left-140 bottom-[20%] text-white text-[5vw] font-[BreakingBad] z-50 opacity-0 -translate-x-20"
+          className="absolute -left-10 bottom-[40%]  lg:-left-120 lg:bottom-[40%] md:-left-65 md:bottom-[40%]  text-white lg:text-[5vw] text-[10vw] md:text-[8vw] font-[BreakingBad] z-50 opacity-0 -translate-x-20"
         >
           anna gunN
         </h2>
@@ -25,14 +25,14 @@ const Scene3 = () => {
         <img 
           id="Saul"
           className="absolute left-[42%] bg top-[55%] -translate-x-1/3 -translate-y-1/5  w-[40vw] object-contain z-30 opacity-100" 
-          src="/Images/Scene3/Saul.webp" 
+          src="/Images/Scene3/SauG.webp" 
           alt="Saul" 
         />
 
         {/* Saul Name */}
         <h2
           id="SaulName"
-          className="absolute left-[22%] top-[40%] text-white text-[4vw] font-[BreakingBad] z-50 opacity-0 -translate-x-10"
+          className="absolute left-[35%] top-[40%] lg:left-[22%] lg:top-[40%] md:left-[22%] md:top-[50%] text-white text-[8vw] md:text-[4vw] lg:text-[4vw] font-[BreakingBad] z-50 opacity-0 -translate-x-10"
         >
           Bob odenkirk
         </h2>
@@ -40,7 +40,7 @@ const Scene3 = () => {
         {/* 1st Image: Jesse - Large foreground focal point, shifted right */}
         <img 
           id="Jessie"
-          className="absolute left-[65%] top-[60%] w-full h-auto object-contain z-40" 
+          className="absolute lg:left-[65%] lg:top-[60%] md:left-[65%] md:top-[70%] left-[65%] top-[80%] w-full h-auto  object-contain z-40" 
           src="/Images/Scene3/Jessie.webp" 
           alt="Jessie" 
         />
@@ -48,7 +48,7 @@ const Scene3 = () => {
         {/* Jesse Name */}
         <h2
           id="JessieName"
-          className="absolute left-[20%] top-[50%] text-white text-[5vw] font-[BreakingBad] z-50  translate-x-20"
+          className="absolute -left-[10%] top-[70%] md:left-[0%] md:top-[50%] lg:left-[20%] lg:top-[50%]  text-white lg:text-[5vw] md:text-[8vw] text-[8vw] font-[BreakingBad] z-50  translate-x-20"
         >
          aaroN paul
         </h2>

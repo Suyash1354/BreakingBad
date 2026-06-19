@@ -1,61 +1,60 @@
-  import React, { useRef } from "react";
-  import Scene1 from "../Scenes/Scene1";
-  import Scene2 from "../Scenes/Scene2";
-  import gsap from "gsap";
-  import { useGSAP } from "@gsap/react";
-  import { ScrollTrigger } from "gsap/ScrollTrigger";
-  import Scene3 from "../Scenes/Scene3";
-  import Scene4 from "../Scenes/Scene4";
-  import MusicBar from "../Componets/MusicBar"
+import React, { useRef } from "react";
+import Scene1 from "../Scenes/Scene1";
+import Scene3 from "../Scenes/Scene3";
+import Scene4 from "../Scenes/Scene4";
+import MusicBar from "../Componets/MusicBar";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-  gsap.registerPlugin(ScrollTrigger);
+import { useMobileTimeline } from "./useMobileTimeline";
 
-  const Timeline = () => {
-    const localContainerRef = useRef(null);
+gsap.registerPlugin(ScrollTrigger);
 
-    useGSAP(
-      () => {
-        // SCene 1
-        gsap.set("#Overlay", { scale: 20, xPercent: 120, yPercent: 10 });
-        gsap.set("#Money1", { xPercent: -90 });
-        gsap.set("#Money2", { xPercent: -90, yPercent: 80, rotate: -40 });
-        gsap.set("#Money3", { scale: 3, rotate: -60, xPercent: -215 });
+const Timeline = () => {
+  const localContainerRef = useRef(null);
 
-        // Scene 2
-        gsap.set("#Scene2", { yPercent: 0 });
-        gsap.set("#Scene2Container", { scale: 1.5 });
-        gsap.set("#Scene2ImagePng", { y: -50 });
-        gsap.set("#BryanText", { opacity: 0 });
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-        // SCene 3
+      // Global initial positions
+      gsap.set("#Overlay", { scale: 20, xPercent: 120, yPercent: 10 });
+      gsap.set("#Money1", { xPercent: -90 });
+      gsap.set("#Money2", { xPercent: -90, yPercent: 80, rotate: -40 });
+      gsap.set("#Money3", { scale: 3, rotate: -60, xPercent: -215 });
+      
+      // Fixed Initial States for Nested Scene 2
+      gsap.set("#Scene2", { opacity: 0, yPercent: 0 }); 
+      gsap.set("#Scene2Container", { scale: 1.5 });
+      gsap.set("#Scene2ImagePng", { y: -50 });
+      gsap.set("#BryanText", { opacity: 0 });
+      
+      gsap.set("#Scene3", { yPercent: 0, opacity: 0, scale: 1.2 });
+      gsap.set("#Jessie", { xPercent: -50, yPercent: -50 });
+      gsap.set("#Skyler", { filter: "blur(2px)" });
+      gsap.set("#Saul", { filter: "blur(3px)" });
+      gsap.set("#Scene2ImageBg", { opacity: 1 });
+      gsap.set("#Scene4", { yPercent: 0, opacity: 0 });
+      gsap.set("#Scene4ImageBg", { opacity: 0, filter: "blur(4px)" });
+      gsap.set("#CrystalImage", { scale: 0 });
 
-        gsap.set("#Scene3", { yPercent: 0, opacity: 0, scale: 1.2 });
-        gsap.set("#Jessie", { xPercent: -50, yPercent: -50 });
-        gsap.set("#Skyler", { filter: "blur(2px)" });
-        gsap.set("#Saul", { filter: "blur(3px)" });
-        gsap.set("#Scene2ImageBg", { opacity: 1 });
-
-        //Scene4
-
-        gsap.set("#Scene4", { yPercent: 0, opacity: 0 });
-        gsap.set("#Scene4ImageBg", { opacity: 0, filter: "blur(4px)" });
-        gsap.set("#CrystalImage", { scale: 0 });
-
-        // 2. Create ScrollTrigger Timeline
+      // ==========================================
+      // DESKTOP TIMELINE
+      // ==========================================
+      mm.add("(min-width: 1025px)", () => {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: localContainerRef.current,
             start: "top top",
-            end: "+=9000",
+            end: "+=9500",
             scrub: 1,
             pin: true,
           },
         });
 
-        // Scene 1 Animation Starts From here
-
         tl.from("#Van", {
-          xPercent: -80,
+          xPercent: -100,
           duration: 2,
           ease: "none",
         });
@@ -66,7 +65,7 @@
             duration: 1,
             rotationY: -10,
           },
-          ">",
+          ">"
         );
 
         tl.to(
@@ -75,16 +74,8 @@
             scale: 1.1,
             duration: 1,
           },
-          "<",
-        )
-
-          // Scene 2 Page Bring above the Scene 1 so we can later display it
-
-          .to("#Scene2", {
-            yPercent: -100,
-            duration: 0,
-            opacity: 0,
-          });
+          "<"
+        );
 
         tl.to(
           "#Logo",
@@ -93,7 +84,7 @@
             duration: 1,
             opacity: 1,
           },
-          "<",
+          "<"
         );
 
         tl.to(
@@ -102,7 +93,7 @@
             duration: 1,
             opacity: 0,
           },
-          ">",
+          ">"
         );
 
         tl.to("#Overlay", {
@@ -116,112 +107,98 @@
           {
             filter: "blur(5px)",
           },
-          "<",
-        )
-          .to(
-            ".MoneyItem",
-            {
-              xPercent: 300,
-              duration: 4,
-              stagger: 1,
-            },
-            "1<",
-          )
-          .to(
-            "#Money3",
-            {
-              rotate: 0,
-              duration: 4,
-              xPercent: 300,
-            },
-            "<3",
-          );
-
-        tl.to(
-          "#Overlay",
+          "<"
+        ).to(
+          ".MoneyItem",
           {
-            opacity: 0,
-            duration: 0,
+            xPercent: 400,
+            duration: 4,
+            stagger: 1,
           },
-          "<1",
+          "1<"
+        ).to(
+          "#Money3",
+          {
+            rotate: 0,
+            duration: 4,
+            xPercent: 300,
+          },
+          "<3"
         )
 
-          // Scene 2 Animation Starts From here
-
+        // --- INSTANT REVEAL BEHIND MONEY3 ---
+        
           .to(
-            "#Scene2",
+            "#Overlay",
             {
-              opacity: 1,
+              opacity: 0,
               duration: 0,
             },
-            "<",
+            "<1"
           )
 
+          tl.to(
+          "#Scene2",
+          {
+            opacity: 1,
+            pointerEvents: "auto",
+            duration: 0,
+          },
+          "<" // Syncs instantly with the start of Money3's rightward exit sweep
+        )
           .to(
             "#Scene2Container",
             {
               scale: 1,
               duration: 4,
             },
-            "<1",
+            "<1"
           )
-
           .to(
             "#Scene2ImagePng",
             {
               y: 0,
               duration: 4,
             },
-            "<1",
+            "<1"
           )
-
-          //Bring SCene 3 up
-
           .to(
             "#Scene3",
             {
               yPercent: -100,
               duration: 0.1,
             },
-            "<",
+            "<"
           )
-
           .to("#BryanText", {
             opacity: 1,
             duration: 2,
           })
-
-          // SCene 3 Animation
-
           .to("#Scene3", {
             opacity: 1,
             duration: 2,
             scale: 1,
           })
-
           .to(
             "#Scene2ImageBg",
             {
               opacity: 0,
               duration: 2,
             },
-            "<",
+            "<"
           )
-
           .to("#Scene3Container", {
             duration: 2,
             scale: 1.2,
             xPercent: 55,
           })
-
           .to(
             "#Skyler",
             {
               filter: "blur(0px)",
             },
-            "<",
+            "<"
           )
-
           .to(
             "#SkylerName",
             {
@@ -229,44 +206,36 @@
               x: 0,
               duration: 2,
             },
-            "<",
+            "<"
           )
-
           .to("#Jessie", { xPercent: 20, duration: 4 }, "<")
-
           .to(
             "#JessieName",
             {
               xPercent: 290,
               duration: 4,
             },
-            "<",
+            "<"
           )
-
           .to("#Scene3Container", {
             duration: 2,
             xPercent: 10,
             scale: 1.5,
           })
-
-          // ... (Previous Scene 3 animations up to Skyler blur)
           .to(
             "#Skyler",
             {
               filter: "blur(2px)",
             },
-            "<",
+            "<"
           )
-
-          // 1. Unblur Saul and show Saul's name within Scene 3
           .to(
             "#Saul",
             {
               filter: "blur(0px)",
             },
-            "<",
+            "<"
           )
-
           .to(
             "#SaulName",
             {
@@ -274,83 +243,74 @@
               x: 0,
               duration: 2,
             },
-            "<",
+            "<"
           )
-
-          // 2. NEW: Fade out the entire Scene 3 Container completely
           .to("#Scene3Container", {
             opacity: 0,
             duration: 2,
           })
-
-          // 3. Bring Scene 4 up into position secretly (while container is invisible)
-
           .to(
             "#Scene4",
             {
               yPercent: -100,
               duration: 0.1,
             },
-            "<1",
+            "<1"
           )
-
-          // 4. Fade Scene 4 in smoothly
           .to(
             "#Scene4",
             {
               opacity: 1,
               duration: 3,
             },
-            "<",
+            "<"
           )
-
           .to("#CrystalImage", {
             scale: 4,
             duration: 2,
             opacity: 1,
             rotate: 360,
           })
-
           .to(
             "#CrystalImage",
             {
               duration: 2,
               opacity: 0,
             },
-            "<1",
+            "<1"
           )
-
           .to("#Scene4ImageBg", {
             opacity: 1,
             duration: 4,
           })
-
           .to("#Scene4ImageBg", {
-          
             filter: "blur(0px)",
             duration: 4,
           })
-
-          // 5. Shrink or animate the circle clipPath on Scene 4 background
           .to("#Scene4ImageBg", {
             clipPath: "circle(0% at 50% 50%)",
             duration: 4,
           });
-      },
-      { scope: localContainerRef },
-    ); // Scope is now bound perfectly around both scenes
+      });
 
-      // relative w-full h-screen acts as our viewport pin-box
-      return (
-  <div ref={localContainerRef} className="relative w-full h-screen overflow-hidden">
-    <MusicBar />   {/* ← add this */}
-    <Scene1 />
-    <Scene2 />
-    <Scene3 />
-    <Scene4 />
-  </div>
-);
-    
-  };
+      // ==========================================
+      // SMALL DEVICE TIMELINE
+      // ==========================================
+      mm.add("(max-width: 1024px)", () => {
+        useMobileTimeline(localContainerRef);
+      });
+    },
+    { scope: localContainerRef }
+  );
 
-  export default Timeline;
+  return (
+    <div ref={localContainerRef} className="relative w-full h-screen overflow-hidden">
+      <MusicBar />
+      <Scene1 />
+      <Scene3 />
+      <Scene4 />
+    </div>
+  );
+};
+
+export default Timeline;

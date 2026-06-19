@@ -9,7 +9,7 @@ const Scene4 = () => {
       <div className="absolute inset-0 flex justify-center items-center z-20">
         <img
           id="CrystalImage"
-          className="w-40"
+          className="lg:w-40 w-30"
           src="/Images/Scene4/Crystal.webp"
           alt=""
         />
