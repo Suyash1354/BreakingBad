@@ -3,6 +3,7 @@ import Scene1 from "../Scenes/Scene1";
 import Scene3 from "../Scenes/Scene3";
 import Scene4 from "../Scenes/Scene4";
 import MusicBar from "../Componets/MusicBar";
+import CustomCursor from "../Componets/CustomCursor";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -308,6 +309,7 @@ const Timeline = () => {
 
   return (
     <div ref={localContainerRef} className="relative w-full h-screen overflow-hidden">
+      <CustomCursor />
       <MusicBar />
       <Scene1 />
       <Scene3 />
