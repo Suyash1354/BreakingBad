@@ -33,7 +33,7 @@ const MusicBar = () => {
         `}
       </style>
 
-      {/* Hidden Audio Element */}
+      
       <audio 
         ref={audioRef} 
         src="/Music/Theme.mp3" 

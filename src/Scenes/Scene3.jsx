@@ -5,7 +5,7 @@ const Scene3 = () => {
     <section id="Scene3" className='w-full h-screen bg-black z-[60] absolute top-full left-0 overflow-hidden'>
         <div id='Scene3Container' className=" w-full h-screen relative flex items-center justify-center">
 
-        {/* 2nd Image: Skyler - Left side, partially cut off */}
+        
         <img 
           id="Skyler"
           className="absolute lg:-left-120 lg:bottom-0 md:-left-80 md:bottom-40 w-[60vw] -left-40 bottom-25 object-contain object-bottom z-40" 
@@ -21,7 +21,7 @@ const Scene3 = () => {
           anna gunN
         </h2>
 
-        {/* 3rd Image: Saul - Mid-ground, slightly left of center, behind Jesse */}
+        
         <img 
           id="Saul"
           className="absolute left-[42%] bg top-[55%] -translate-x-1/3 -translate-y-1/5  w-[40vw] object-contain z-30 opacity-100" 
@@ -37,7 +37,7 @@ const Scene3 = () => {
           Bob odenkirk
         </h2>
         
-        {/* 1st Image: Jesse - Large foreground focal point, shifted right */}
+        
         <img 
           id="Jessie"
           className="absolute lg:left-[65%] lg:top-[60%] md:left-[65%] md:top-[70%] left-[65%] top-[80%] w-full h-auto  object-contain z-40" 

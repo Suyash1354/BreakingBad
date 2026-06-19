@@ -5,9 +5,9 @@ const Scene1 = () => {
     <section className="w-full h-screen overflow-hidden relative z-50 lg:rotate-0">
       <div className="Container w-full h-screen relative">
         
-        {/* ========================================================= */}
+      
         {/* SCENE 1 BACKGROUND & CORE ASSETS (z-10)                   */}
-        {/* ========================================================= */}
+      
         <div
           id="Scene"
           className="Images absolute inset-0 z-10 [perspective:1200px]"
@@ -38,10 +38,10 @@ const Scene1 = () => {
           />
         </div>
 
-        {/* ========================================================= */}
+        
         {/* INTEGRATED SCENE 2 LAYER (z-40)                           */}
         {/* Starts hidden, sits cleanly under the money elements      */}
-        {/* ========================================================= */}
+        
         <div
           id="Scene2"
           className="w-full h-screen absolute inset-0 z-40 overflow-hidden pointer-events-none"
@@ -72,9 +72,9 @@ const Scene1 = () => {
           </div>
         </div>
 
-        {/* ========================================================= */}
+        
         {/* TRANSITION OVERLAYS & MONEY SWEEP LAYER (z-60)           */}
-        {/* ========================================================= */}
+        
         <div className="w-full h-screen absolute inset-0 z-60 pointer-events-none">
           <img
             id="Overlay"

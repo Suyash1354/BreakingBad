@@ -18,30 +18,33 @@ const Timeline = () => {
     () => {
       const mm = gsap.matchMedia();
 
-      // Global initial positions
+      // SCene1
       gsap.set("#Overlay", { scale: 20, xPercent: 120, yPercent: 10 });
       gsap.set("#Money1", { xPercent: -90 });
       gsap.set("#Money2", { xPercent: -90, yPercent: 80, rotate: -40 });
       gsap.set("#Money3", { scale: 3, rotate: -60, xPercent: -215 });
       
-      // Fixed Initial States for Nested Scene 2
+      // SCene2
       gsap.set("#Scene2", { opacity: 0, yPercent: 0 }); 
       gsap.set("#Scene2Container", { scale: 1.5 });
       gsap.set("#Scene2ImagePng", { y: -50 });
       gsap.set("#BryanText", { opacity: 0 });
       
+        // SCene3
       gsap.set("#Scene3", { yPercent: 0, opacity: 0, scale: 1.2 });
       gsap.set("#Jessie", { xPercent: -50, yPercent: -50 });
       gsap.set("#Skyler", { filter: "blur(2px)" });
       gsap.set("#Saul", { filter: "blur(3px)" });
       gsap.set("#Scene2ImageBg", { opacity: 1 });
+
+        // SCene4
       gsap.set("#Scene4", { yPercent: 0, opacity: 0 });
       gsap.set("#Scene4ImageBg", { opacity: 0, filter: "blur(4px)" });
       gsap.set("#CrystalImage", { scale: 0 });
 
-      // ==========================================
+  
       // DESKTOP TIMELINE
-      // ==========================================
+
       mm.add("(min-width: 1025px)", () => {
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -126,7 +129,7 @@ const Timeline = () => {
           "<3"
         )
 
-        // --- INSTANT REVEAL BEHIND MONEY3 ---
+        //  INSTANT REVEAL BEHIND MONEY3 
         
           .to(
             "#Overlay",
@@ -144,7 +147,7 @@ const Timeline = () => {
             pointerEvents: "auto",
             duration: 0,
           },
-          "<" // Syncs instantly with the start of Money3's rightward exit sweep
+          "<" 
         )
           .to(
             "#Scene2Container",

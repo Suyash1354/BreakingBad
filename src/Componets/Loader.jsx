@@ -4,12 +4,12 @@ const Loader = ({ progress }) => {
   return (
     <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black select-none font-[ClashDisplay-Light]">
       <div className="text-center px-4">
-        {/* Animated Quote - Scaled down */}
+        
         <h1 className="text-white text-lg md:text-xl  tracking-widest mb-4 uppercase animate-pulse">
           I am the one who knocks
         </h1>
         
-        {/* Outer Progress track - Made narrower and thinner */}
+        
         <div className="w-40 h-[1.5px] bg-neutral-800 rounded-full overflow-hidden mx-auto">
           {/* Inner Fill bar */}
           <div 
@@ -18,7 +18,7 @@ const Loader = ({ progress }) => {
           />
         </div>
 
-        {/* Counter readout - Reduced spacing */}
+        
         <p className="text-neutral-500 text-[10px]  mt-1.5 tracking-[0.2em]">
           {Math.round(progress)}% COOKING
         </p>
